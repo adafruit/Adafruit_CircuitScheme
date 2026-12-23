@@ -27,7 +27,7 @@ All text above must be included in any redistribution.
 
 ################ Symbol, Procedure, classes
 
-import re, sys
+import re, sys, traceback
 from io import StringIO
 import gc
 
@@ -193,7 +193,7 @@ def load(filename):
             if x is eof_object: return
             eval(x)
         except Exception as e:
-            sys.print_exception(e)
+            traceback.print_exception(e)
 
 ############ REPL history support
 
@@ -371,7 +371,7 @@ def repl():
             sys.stdout.write('\n')
         except Exception as e:
             sys.stdout.write('\n')
-            sys.print_exception(e)
+            traceback.print_exception(e)
             sys.stdout.write('\n')
             input = ''
 
@@ -392,7 +392,7 @@ class Env(object):
             try:
                 self.storage.update(zip([str(p) for p in parms],args))
             except TypeError as e:
-                sys.print_exception(e)
+                traceback.print_exception(e)
     def find(self, var):
         "Find the innermost Env where var appears."
         if str(var) in self.storage: return self
